@@ -46,38 +46,21 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version: '1.27'
-      - name: Cache asciidoctor client
-        uses: actions/cache@v6
-        with:
-          path: ~/.local/bin/asciidoctor-client
-          key: asciidoctor-client-v0.4.4
-      - name: Install asciidoctor Client
-        run: |
-          CLIENT_BIN="$HOME/.local/bin/asciidoctor-client"
-          if [ ! -f "$CLIENT_BIN" ]; then
-            mkdir -p "$HOME/.local/bin"
-            curl -fsSL \
-              "https://github.com/hybras/asciidoctor-server/releases/download/v0.4.4/asciidoctor-client-x86_64-unknown-linux-gnu.tar.gz" \
-              -o /tmp/asciidoctor-client.tar.gz
-            tar -xzf /tmp/asciidoctor-client.tar.gz -C "$HOME/.local/bin"
-            chmod +x "$CLIENT_BIN"
-            rm -f /tmp/asciidoctor-client.tar.gz
-          fi
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Setup direnv
-        uses: HatsuneMiku3939/direnv-action@v1
-      - name: Install Ruby and Ruby Packages
+      - name: Install Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
-          bundler-cache: true
-      # setup-ruby always installs to ./vendor/bundle, but go (run by hugo) mistakes ./vendor for
-      # vendored modules. Hugo overrides GOFLAGS, so -mod=readonly can't be used to ignore it.
-      - name: Move gems out of ./vendor
-        run: |
-          mv vendor/bundle "$RUNNER_TEMP/bundle"
-          rmdir vendor
-          bundle config set --local path "$RUNNER_TEMP/bundle"
+      - name: Cache direnv layout
+        uses: actions/cache@v6
+        with:
+          path: .direnv
+          key: direnv-${{ runner.os }}-${{ hashFiles('.envrc', '.ruby-version', 'Gemfile.lock') }}
+      - name: Setup direnv
+        uses: HatsuneMiku3939/direnv-action@v1
+        with:
+          required: GEM_HOME
+      - name: Install gems
+        run: bundle install
       - name: Cache Hugo resources
         uses: actions/cache@v6
         with:
