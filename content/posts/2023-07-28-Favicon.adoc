@@ -1,0 +1,13 @@
+---
+title: Favicon
+date: '2023-07-28'
+description: "Documentation woes as I try to make an icon"
+tags: ['meta', 'dev']
+series: ['My Blog']
+---
+
+I am trying to optimize the https://gtmetrix.com/reports/hybras.dev/73j62y7b/[size of my website]. A scan revealed my https://developer.mozilla.org/en-US/docs/Glossary/Favicon[favicon] was by far my largest asset, even bigger than my fonts (dw, those should be gone soon as well).
+
+I found a https://jaydenseric.com/blog/favicon-optimization[nice article] describing how to do this (with the same information available verbatim in github gists and stackoverflow). All these sources were marked out of date, but this is not _completely_ accurate.
+
+While Imagemagick no longer appears to optimize/shrink the final favicon, it is still useful to know to create shrunken intermediate assets. My original favicon was 260kb uncompressed, and now its 15. While this is still larger than the sum of the intermediates (1 + 2 + 4), its still large savings for me.
