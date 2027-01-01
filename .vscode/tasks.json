@@ -5,6 +5,7 @@
 			"label": "Hugo Server",
 			"type": "shell",
 			"command": "direnv exec . hugo server -D",
+			"dependsOn": "Start asciidoctor server on startup",
 			"group": {
 				"kind": "test",
 				"isDefault": true,
@@ -20,6 +21,26 @@
 		"type": "shell",
 		"command": "direnv exec . asciidoctor-server",
 		"isBackground": true,
+		"problemMatcher": {
+			"owner": "asciidoctor",
+			"source": "asciidoctor",
+			"severity": "error",
+			"fileLocation": ["relative", "${workspaceFolder}"],
+			// e.g. asciidoctor: WARNING: <stdin>: line 11: unterminated table block
+			"pattern": {
+				"regexp": "^asciidoctor: (WARNING|ERROR|FATAL|INFO): (.+?): line (\\d+): (.*)$",
+				"severity": 1,
+				"file": 2,
+				"line": 3,
+				"message": 4,
+			},
+			"background": {
+				"activeOnStart": true,
+				// The server logs nothing before it is ready, so the only other state change is shutdown
+				"beginsPattern": "INFO -- : stopping, will wait for all the workers to exit",
+				"endsPattern": "INFO -- : \\.\\.\\. running insecurely on ",
+			},
+		},
 		"runOptions": { "runOn": "folderOpen" },
 		"promptOnClose": false,
 		"presentation": {
