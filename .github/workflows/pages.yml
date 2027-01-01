@@ -61,13 +61,6 @@ jobs:
           required: GEM_HOME
       - name: Install gems
         run: bundle install
-      - name: Cache Hugo resources
-        uses: actions/cache@v6
-        with:
-          path: resources
-          # Caches are immutable, so save under a new key each run and restore the latest
-          key: hugo-resources-${{ github.run_id }}
-          restore-keys: hugo-resources-
       - name: Start asciidoctor server
         run: |
           bundle exec asciidoctor-server > "$RUNNER_TEMP/asciidoctor-server.log" 2>&1 &
