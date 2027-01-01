@@ -71,6 +71,13 @@ jobs:
         with:
           ruby-version: .ruby-version
           bundler-cache: true
+      # setup-ruby always installs to ./vendor/bundle, but go (run by hugo) mistakes ./vendor for
+      # vendored modules. Hugo overrides GOFLAGS, so -mod=readonly can't be used to ignore it.
+      - name: Move gems out of ./vendor
+        run: |
+          mv vendor/bundle "$RUNNER_TEMP/bundle"
+          rmdir vendor
+          bundle config set --local path "$RUNNER_TEMP/bundle"
       - name: Cache Hugo resources
         uses: actions/cache@v6
         with:
@@ -78,8 +85,6 @@ jobs:
           # Caches are immutable, so save under a new key each run and restore the latest
           key: hugo-resources-${{ github.run_id }}
           restore-keys: hugo-resources-
-      - name: Go flags
-        run: go env -w GOFLAGS="-mod=readonly"
       - name: Start asciidoctor server
         run: |
           bundle exec asciidoctor-server > "$RUNNER_TEMP/asciidoctor-server.log" 2>&1 &
