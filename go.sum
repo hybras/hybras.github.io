@@ -4,3 +4,5 @@ github.com/hybras/hybras-theme v0.0.0-20230815234638-d4d19fbc341b h1:vD/CKPOyRAP
 github.com/hybras/hybras-theme v0.0.0-20230815234638-d4d19fbc341b/go.mod h1:BVBVl7nGoy5QkopYapNTcGKjRfoQDQJ53J3r8SsCY1E=
 github.com/janraasch/hugo-bearblog v0.0.0-20250821143536-e43c252b8dde h1:Jz/iVz8mpFCXD+x1Tk903svu80nmJQ6sMwSrc+e83CY=
 github.com/janraasch/hugo-bearblog v0.0.0-20250821143536-e43c252b8dde/go.mod h1:qVJ3S3qhkRf6smf5f8vveeV/QX3ui8poHckF6Ykt9AU=
+github.com/janraasch/hugo-bearblog v0.0.0-20261119173244-9538d3418914 h1:BkhvLoPvM8ZQc6XUKSnW0SZ7XT/TdNrxk1jMMOoGiDI=
+github.com/janraasch/hugo-bearblog v0.0.0-20261119173244-9538d3418914/go.mod h1:qVJ3S3qhkRf6smf5f8vveeV/QX3ui8poHckF6Ykt9AU=

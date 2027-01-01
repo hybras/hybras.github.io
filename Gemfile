@@ -1,8 +1,9 @@
 source 'https://rubygems.org'
 
 gem 'asciidoctor'
-# asciidoctor needs ruby 3.4 for now 
+# no longer a default gem as of ruby 4.0, but asciidoctor(-server) still requires it
 # https://github.com/asciidoctor/asciidoctor/issues/4684
+gem 'logger'
 gem 'asciidoctor-diagram'
 gem 'asciidoctor-extensions-lab',
     '~> 0.1.0',

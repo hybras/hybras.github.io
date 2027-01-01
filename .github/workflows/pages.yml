@@ -30,22 +30,24 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
+    env:
+      BUNDLE_WITHOUT: development
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.149.1'
+          hugo-version: '0.173.2'
       - name: Install Golang
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
-          go-version: '1.24'
+          go-version: '1.27'
       - name: Cache asciidoctor client
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.local/bin/asciidoctor-client
           key: asciidoctor-client-v0.4.4
@@ -69,17 +71,25 @@ jobs:
         with:
           ruby-version: .ruby-version
           bundler-cache: true
-        env:
-          BUNDLER_WITHOUT: development
       - name: Cache Hugo resources
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: resources
-          key: hugo-resources
+          # Caches are immutable, so save under a new key each run and restore the latest
+          key: hugo-resources-${{ github.run_id }}
+          restore-keys: hugo-resources-
       - name: Go flags
         run: go env -w GOFLAGS="-mod=readonly"
       - name: Start asciidoctor server
-        run: asciidoctor-server &
+        run: |
+          bundle exec asciidoctor-server > "$RUNNER_TEMP/asciidoctor-server.log" 2>&1 &
+          for _ in {1..60}; do
+            [ -S .asciidoctor-server.sock ] && exit 0
+            sleep 0.5
+          done
+          echo "::error::asciidoctor-server did not start"
+          cat "$RUNNER_TEMP/asciidoctor-server.log"
+          exit 1
       - name: Build with Hugo
         env:
           # For maximum backward compatibility with Hugo modules

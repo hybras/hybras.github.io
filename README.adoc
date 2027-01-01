@@ -4,8 +4,10 @@ My diary, technical writings, tweets, blog posts.
 
 == Building
 
-* Install nix (and maybe direnv/nix-direnv).
-* `nix develop` / `direnv allow`
+* `brew bundle` (and install direnv)
+* `direnv allow`
+* `bundle install`
+* `asciidoctor-server` (leave it running)
 * `hugo build` / `hugo server`
 
 == Todo
