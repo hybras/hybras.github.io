@@ -9,7 +9,7 @@ image:https://brand.umd.edu/trademarks/marks/gr/informal.gif[UMD Link,50,link="h
 .Me preparing to fight bees in my yard. Selfie from Sep, 2020
 image::/holy_war.jpg[Close Up Photo,150]
 
-I'm Varun Chari, a software engineer at Capital One.
+I'm Varun Chari, a software engineer.
 
 == Contact me
 
